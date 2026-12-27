@@ -52,7 +52,8 @@
   <div class="quote-wrapper">
   <div class="left">
         <div class="form-header">REQUEST A QUOTE</div>
-      <form id="quoteForm" action="submit_form.php" method="POST">
+      <form id="quoteForm" action="/api/contact" method="POST">
+        <input type="text" name="website" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="text" name="name" placeholder="Your Name" required>
         <input type="email" name="email" placeholder="Email Address" required>
         <input type="text" name="phone" placeholder="Phone No." required>

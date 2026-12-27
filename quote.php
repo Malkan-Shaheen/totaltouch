@@ -25,7 +25,8 @@
     <!-- Right Form -->
     <div class="right" id="contact">
       <div class="form-header">Contact & Hire Us</div>
-      <form id="quoteForm">
+      <form id="quoteForm" action="/api/contact" method="POST">
+        <input type="text" name="website" style="display: none;" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="text" name="name" placeholder="Your Name" required>
         <input type="email" name="email" placeholder="Email Address" required>
         <input type="text" name="phone" placeholder="Phone No." required>
@@ -36,32 +37,6 @@
     </div>
   </div>
 </section>
-<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-<script>
-  $(document).ready(function () {
-    $('#quoteForm').on('submit', function (e) {
-      e.preventDefault(); // stop default form submission
-
-      $.ajax({
-        url: 'submit_form.php',
-        method: 'POST',
-        data: $(this).serialize(),
-        success: function (response) {
-          $('#popup').fadeIn();        // Show thank you message
-          $('#quoteForm')[0].reset();  // Clear the form
-
-          // Hide message after 5 seconds
-          setTimeout(() => {
-            $('#popup').fadeOut();
-          }, 5000);
-        },
-        error: function () {
-          alert('There was an error submitting the form. Please try again.');
-        }
-      });
-    });
-  });
-</script>
 
 
 <style>
